@@ -43,9 +43,25 @@
 /* Each stop: [room, panorama id, lat, lng, heading, pitch]. The view is Google's own live embed; nothing is stored here.
    Hall axis: 22 = towards the War Room (north end), 202 = towards the Peace Room, 292 = windows / gardens, 112 = mirrors. */
 var STOPS = [
+  ["Hercules Salon · the chapel door", "AIyQV3CJBwCCJno1eepPMg", 48.8049337, 2.1217026, 100, 0],
+  ["Hercules Salon · east end", "GCG1T7djInvJGUZ57tWc1Q", 48.8049102, 2.1216347, 100, 0],
+  ["Hercules Salon", "3DvRVFbRqO9iNEElVZ5_8A", 48.8049179, 2.121598, 15, 0],
+  ["Abundance Salon", "F_jsN5MUj8ofNRk2Hnr_dg", 48.804958, 2.121462, 160, 0],
+  ["Venus Salon · doorway", "OwWOS6iwyI4ODqEVOTxa4Q", 48.8049653, 2.1214296, 200, 0],
+  ["Venus Salon · Louis XIV", "Am6FQOYqBL2itX9XwFOVhg", 48.8049971, 2.1213109, 200, 0],
+  ["Venus Salon · the hunter", "Am6FQOYqBL2itX9XwFOVhg", 48.8049971, 2.1213109, 50, 0],
+  ["Diana Salon · north window", "21UzMGShp9pBWW64z2snoA", 48.8050009, 2.1212203, 50, 0],
+  ["Diana Salon · east wall", "imNPaJCz1-ISjXp2qzC30A", 48.8049908, 2.1212168, 100, 0],
+  ["Diana Salon · fireplace", "1Pn8W5IitlQV9wfJqq-Jsg", 48.8050222, 2.1211551, 285, 0],
+  ["Mars Salon", "V7mGWdkgqCPjsTdcIszIPg", 48.8050682, 2.121064, 250, 0],
+  ["Mars Salon · ceiling", "FBLRE39zcR8105MQdPRSsg", 48.8050784, 2.1210323, 22, 70],
+  ["Mars Salon · west end", "0Lfwsay7brEZifMl0I41RA", 48.8050945, 2.1209725, 250, 0],
+  ["Mars Salon · south wall", "1ZsHr6yA1akS93L-gMvE6Q", 48.8050721, 2.1208923, 180, 0],
+  ["Apollo Salon · east wall", "PSC9E5FD1KsoLpXXVtcgsw", 48.8051786, 2.1206484, 90, 0],
   ["Apollo Salon · the King's portrait", "EBTtpFooPLZAUv0adfq-vQ", 48.8051578, 2.1207294, 292, 0],
   ["Apollo Salon · south wall", "EBTtpFooPLZAUv0adfq-vQ", 48.8051578, 2.1207294, 202, 0],
-  ["Apollo Salon · towards the War Room", "gJCmiY7CNbhix07Cc0U26Q", 48.805185, 2.1206104, 292, 0],
+  ["Apollo Salon · windows", "PSC9E5FD1KsoLpXXVtcgsw", 48.8051786, 2.1206484, 60, 0],
+  ["War Room · the relief", "79J0g-U2_gVk1ElMdzsAlw", 48.8052056, 2.1205455, 112, 0],
   ["War Room · into the Hall of Mirrors", "79J0g-U2_gVk1ElMdzsAlw", 48.8052056, 2.1205455, 202, 0],
   ["Hall of Mirrors · north end", "m2yYOJ5QDJd_0aQbC27WdA", 48.8051415, 2.1205042, 202, 0],
   ["Hall of Mirrors", "pcj3ttEvn9xrIeKXErIMnQ", 48.8050942, 2.120421, 202, 0],
@@ -97,14 +113,14 @@ function src(s) {
     "!2m2!1d" + s[2] + "!2d" + s[3] + "!3f" + s[4] + "!4f" + s[5] + "!5f0.7820865974627469";
 }
 var i = 0, view = document.getElementById("view"), bar = document.getElementById("bar");
-try { var saved = parseInt(localStorage.getItem("stop2"), 10); if (saved >= 0 && saved < STOPS.length) i = saved; } catch (e) {}
+try { var saved = parseInt(localStorage.getItem("stop3"), 10); if (saved >= 0 && saved < STOPS.length) i = saved; } catch (e) {}
 function show() {
   view.src = src(STOPS[i]);
   document.getElementById("room").textContent = STOPS[i][0];
   document.getElementById("count").textContent = (i + 1) + " / " + STOPS.length;
   document.getElementById("back").disabled = i === 0;
   document.getElementById("fwd").disabled = i === STOPS.length - 1;
-  try { localStorage.setItem("stop2", String(i)); } catch (e) {}
+  try { localStorage.setItem("stop3", String(i)); } catch (e) {}
 }
 function go(d) { var n = i + d; if (n < 0 || n >= STOPS.length) return; i = n; show(); }
 document.getElementById("back").onclick = function () { go(-1); };
