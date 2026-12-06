@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Versailles">
+<meta name="theme-color" content="#0c0b0a">
+<meta name="robots" content="noindex">
+<title>Versailles</title>
+<style>
+  :root { --ink: #f1ece2; --gold: #c9a86a; --glass: rgba(12, 11, 10, .62); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #0c0b0a; color: var(--ink); overflow: hidden;
+    font: 500 14px/1.2 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #0c0b0a; }
+  .bar { position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
+    background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+    border: 1px solid rgba(241, 236, 226, .12); transition: opacity .25s; }
+  .bar.quiet #where { display: none; }
+  button { font: inherit; color: var(--ink); background: rgba(241, 236, 226, .09); border: 0; border-radius: 999px;
+    width: 52px; height: 52px; display: grid; place-items: center; cursor: pointer; }
+  button:active { background: rgba(201, 168, 106, .35); }
+  button:disabled { opacity: .28; }
+  button svg { width: 20px; height: 20px; }
+  #where { border: 0; background: none; width: auto; height: 52px; padding: 0 14px; display: grid; gap: 3px; text-align: center; min-width: 150px; }
+  #room { font-size: 14px; letter-spacing: .01em; white-space: nowrap; }
+  #count { font-size: 11px; letter-spacing: .12em; color: var(--gold); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<iframe id="view" title="Street View" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<nav class="bar" id="bar" aria-label="Route">
+  <button id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="where" aria-label="Show or hide the stop name"><span id="room"></span><span id="count"></span></button>
+  <button id="fwd" aria-label="Forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<script>
+/* Each stop: [room, panorama id, lat, lng, heading, pitch]. The view is Google's own live embed; nothing is stored here.
+   Hall axis: 22 = towards the War Room (north end), 202 = towards the Peace Room, 292 = windows / gardens, 112 = mirrors. */
+var STOPS = [
+  ["Hall of Mirrors", "6cZsfKZrtAtdV_GEo8OZnA", 48.804666, 2.1201642, 22, 0],
+  ["Hall of Mirrors", "lcI7b9V0gN0_Kzl5fvsVVQ", 48.8047479, 2.1202145, 22, 0],
+  ["Hall of Mirrors", "cL6C8OTH_OiTlrFuPGsTVw", 48.804803, 2.1202499, 22, 0],
+  ["Hall of Mirrors", "QzL2RYt1DUhU9eHK11DJGQ", 48.8048557, 2.1202808, 22, 0],
+  ["Hall of Mirrors · centre", "CodSF2dVN80Jb59i6D-fXg", 48.8049051, 2.1203101, 22, 0],
+  ["Hall of Mirrors · ceiling", "CodSF2dVN80Jb59i6D-fXg", 48.8049051, 2.1203101, 22, 60],
+  ["Hall of Mirrors · gardens", "CodSF2dVN80Jb59i6D-fXg", 48.8049051, 2.1203101, 292, 0],
+  ["Hall of Mirrors", "0jRHpypzKvok226d57vuyg", 48.8049686, 2.1203338, 22, 0],
+  ["Hall of Mirrors", "NluJsuA5II46S59RgPpbpQ", 48.8050362, 2.120388, 22, 0],
+  ["Hall of Mirrors", "pcj3ttEvn9xrIeKXErIMnQ", 48.8050942, 2.120421, 22, 0],
+  ["North end", "m2yYOJ5QDJd_0aQbC27WdA", 48.8051415, 2.1205042, 22, 0],
+  ["North end · looking back", "79J0g-U2_gVk1ElMdzsAlw", 48.8052056, 2.1205455, 202, 0],
+  ["North end · east door", "79J0g-U2_gVk1ElMdzsAlw", 48.8052056, 2.1205455, 112, 0],
+  ["Red salon", "gJCmiY7CNbhix07Cc0U26Q", 48.805185, 2.1206104, 112, 0],
+  ["Red salon · portrait", "EBTtpFooPLZAUv0adfq-vQ", 48.8051578, 2.1207294, 292, 0],
+  ["Red salon · south wall", "EBTtpFooPLZAUv0adfq-vQ", 48.8051578, 2.1207294, 202, 0]
+];
+function src(s) {
+  return "https://www.google.com/maps/embed?pb=!4v1796593550637!6m8!1m7!1s" + encodeURIComponent(s[1]) +
+    "!2m2!1d" + s[2] + "!2d" + s[3] + "!3f" + s[4] + "!4f" + s[5] + "!5f0.7820865974627469";
+}
+var i = 0, view = document.getElementById("view"), bar = document.getElementById("bar");
+try { var saved = parseInt(localStorage.getItem("stop"), 10); if (saved >= 0 && saved < STOPS.length) i = saved; } catch (e) {}
+function show() {
+  view.src = src(STOPS[i]);
+  document.getElementById("room").textContent = STOPS[i][0];
+  document.getElementById("count").textContent = (i + 1) + " / " + STOPS.length;
+  document.getElementById("back").disabled = i === 0;
+  document.getElementById("fwd").disabled = i === STOPS.length - 1;
+  try { localStorage.setItem("stop", String(i)); } catch (e) {}
+}
+function go(d) { var n = i + d; if (n < 0 || n >= STOPS.length) return; i = n; show(); }
+document.getElementById("back").onclick = function () { go(-1); };
+document.getElementById("fwd").onclick = function () { go(1); };
+document.getElementById("where").onclick = function () { bar.classList.toggle("quiet"); };
+addEventListener("keydown", function (e) {
+  if (e.key === "ArrowRight" || e.key === " ") go(1);
+  if (e.key === "ArrowLeft") go(-1);
+});
+show();
+</script>
+</body>
+</html>
