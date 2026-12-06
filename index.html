@@ -43,6 +43,16 @@
 /* Each stop: [room, panorama id, lat, lng, heading, pitch]. The view is Google's own live embed; nothing is stored here.
    Hall axis: 22 = towards the War Room (north end), 202 = towards the Peace Room, 292 = windows / gardens, 112 = mirrors. */
 var STOPS = [
+  ["Grand Canal · Apollo's Fountain", "UxjajQQDu99QqXeGipKCag", 48.8071503, 2.1120879, 285, 0],
+  ["Royal Way · the palace ahead", "UxjajQQDu99QqXeGipKCag", 48.8071503, 2.1120879, 112, 0],
+  ["Royal Way", "TIyjw8kFGSX-Yx7UgYDepw", 48.8069614, 2.1127782, 112, 0],
+  ["Royal Way · statues", "6ZkxJ0OU0FSDNsYHtW6HOw", 48.8068113, 2.113317, 112, 0],
+  ["Royal Way · halfway", "qxQ9ass1LgNfzaboZZaWiQ", 48.8063992, 2.1148589, 108, 0],
+  ["Royal Way · above Latona", "ZS5bQlD74Gvnbu5zMUTPRw", 48.8061897, 2.1156513, 112, 0],
+  ["Latona parterre", "x3FN_YD_SrvcbVdKfx-fWw", 48.8060042, 2.116445, 112, 0],
+  ["Latona parterre · south wing", "1z4ZDVag9Gsiq_5ctiG7iQ", 48.805727, 2.1162886, 150, 0],
+  ["Water Parterre", "nYw24Ro6-OvFWSFUOpzL1A", 48.8056207, 2.1193131, 112, 0],
+  ["Water Parterre · the façade", "-KuGa1bJmPFoE1ENEI3b9w", 48.8055055, 2.1197494, 135, 0],
   ["Hercules Salon · the chapel door", "AIyQV3CJBwCCJno1eepPMg", 48.8049337, 2.1217026, 100, 0],
   ["Hercules Salon · east end", "GCG1T7djInvJGUZ57tWc1Q", 48.8049102, 2.1216347, 100, 0],
   ["Hercules Salon", "3DvRVFbRqO9iNEElVZ5_8A", 48.8049179, 2.121598, 15, 0],
@@ -113,14 +123,14 @@ function src(s) {
     "!2m2!1d" + s[2] + "!2d" + s[3] + "!3f" + s[4] + "!4f" + s[5] + "!5f0.7820865974627469";
 }
 var i = 0, view = document.getElementById("view"), bar = document.getElementById("bar");
-try { var saved = parseInt(localStorage.getItem("stop3"), 10); if (saved >= 0 && saved < STOPS.length) i = saved; } catch (e) {}
+try { var saved = parseInt(localStorage.getItem("stop4"), 10); if (saved >= 0 && saved < STOPS.length) i = saved; } catch (e) {}
 function show() {
   view.src = src(STOPS[i]);
   document.getElementById("room").textContent = STOPS[i][0];
   document.getElementById("count").textContent = (i + 1) + " / " + STOPS.length;
   document.getElementById("back").disabled = i === 0;
   document.getElementById("fwd").disabled = i === STOPS.length - 1;
-  try { localStorage.setItem("stop3", String(i)); } catch (e) {}
+  try { localStorage.setItem("stop4", String(i)); } catch (e) {}
 }
 function go(d) { var n = i + d; if (n < 0 || n >= STOPS.length) return; i = n; show(); }
 document.getElementById("back").onclick = function () { go(-1); };
