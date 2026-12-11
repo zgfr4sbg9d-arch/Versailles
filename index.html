@@ -56,6 +56,24 @@ var STOPS = [
   ["Latona · back down the Royal Way", "O9csVRgtha7JLT1WotixQQ", 48.8056688, 2.11794, 290, 0],
   ["Water Parterre", "nYw24Ro6-OvFWSFUOpzL1A", 48.8056207, 2.1193131, 112, 0],
   ["Water Parterre · the façade", "-KuGa1bJmPFoE1ENEI3b9w", 48.8055055, 2.1197494, 145, 3],
+  ["Water Parterre · over the North Parterre", "19o4fGb8_3m7dkbaXwtzIA", 48.8055478, 2.1196096, 22, 0],
+  ["North Parterre · round basin", "rv4ud9qkgtHjb2SMHo9ESQ", 48.8063088, 2.120429, 22, 0],
+  ["North Parterre · statues", "99DiVNGhJn5z2WPGrPLxMg", 48.8065446, 2.1203765, 22, 0],
+  ["North Parterre · the north wing", "99DiVNGhJn5z2WPGrPLxMg", 48.8065446, 2.1203765, 75, 0],
+  ["North Parterre · sunken basin", "_Qi-eaCJRTX4EeeJs457tA", 48.8067239, 2.121007, 70, 0],
+  ["Water Walk · the basins", "aTvsXv2ruDmAD2L2EglowA", 48.8075722, 2.1218634, 22, 0],
+  ["Water Walk · back uphill", "aTvsXv2ruDmAD2L2EglowA", 48.8075722, 2.1218634, 202, 0],
+  ["Water Walk · towards the Pyramid", "DESDrIgkqiGMRArNh38bpA", 48.8073106, 2.1216802, 202, 0],
+  ["South Parterre · the south wing", "N8OV0EaYUQfmyjVUFS8z_g", 48.8036903, 2.1191162, 112, 0],
+  ["South Parterre", "N8OV0EaYUQfmyjVUFS8z_g", 48.8036903, 2.1191162, 202, 0],
+  ["South Parterre · flower beds", "Wwd2mn4klqbC2NOdAeoerw", 48.8033995, 2.1187941, 292, 0],
+  ["South Parterre · the Swiss Lake", "r8XFzhMPLYHQEd-AXCfbsw", 48.8034173, 2.1186406, 195, -12],
+  ["Orangery terrace", "6M0TloTze-T3-kUvqLv0pQ", 48.8032919, 2.1177144, 202, -10],
+  ["Orangery terrace · back to the palace", "6M0TloTze-T3-kUvqLv0pQ", 48.8032919, 2.1177144, 150, -15],
+  ["Orangery · the round basin", "d9z6Kh5WJ4-UwRXIodu7dg", 48.8023809, 2.1185381, 20, 0],
+  ["Orangery · orange trees", "d9z6Kh5WJ4-UwRXIodu7dg", 48.8023809, 2.1185381, 310, 5],
+  ["Orangery · back to the palace", "Uy2R3EDXZIDNP8KHebyN2w", 48.8017177, 2.1181319, 0, 0],
+  ["Orangery · the Swiss Lake", "Uy2R3EDXZIDNP8KHebyN2w", 48.8017177, 2.1181319, 190, 0],
   ["Hercules Salon", "3DvRVFbRqO9iNEElVZ5_8A", 48.8049179, 2.121598, 15, 0],
   ["Hercules Salon · ceiling", "3DvRVFbRqO9iNEElVZ5_8A", 48.8049179, 2.121598, 40, 70],
   ["Hercules Salon · the Veronese", "9Z4BvUxm9jxyLYzF4db3Fw", 48.804988, 2.1217787, 250, 0],
@@ -121,21 +139,26 @@ var STOPS = [
   ["Coronation Room · ceiling", "T1bTkIyUudMhMyoBnV0_yA", 48.8042526, 2.1208896, 22, 70],
   ["Coronation Room · Aboukir", "T1bTkIyUudMhMyoBnV0_yA", 48.8042526, 2.1208896, 22, 0],
   ["Coronation Room · the Eagles", "2tJAhH4QM3mIzyxdCUVI-g", 48.8042647, 2.1208974, 112, 0],
-  ["Coronation Room · the closed door", "SEBI7Tl503SwzFxwUkonmg", 48.8042982, 2.120941, 150, 0]
+  ["Coronation Room · the closed door", "SEBI7Tl503SwzFxwUkonmg", 48.8042982, 2.120941, 150, 0],
+  ["Court of Honour · the town side", "aeHmF2yRGYNu-Z4W2fJr4g", 48.8038151, 2.1240348, 300, 0],
+  ["Court of Honour", "CblzCG2W-EjWuSSzA98JVQ", 48.8037197, 2.124159, 290, 0],
+  ["Court of Honour · the gate", "CblzCG2W-EjWuSSzA98JVQ", 48.8037197, 2.124159, 60, 10],
+  ["Place d'Armes · looking back", "yUCyjrhTnr00Zbf5vsr3_w", 48.8039182, 2.1248743, 250, 0],
+  ["Place d'Armes · the ministers' wing", "yUCyjrhTnr00Zbf5vsr3_w", 48.8039182, 2.1248743, 285, 0]
 ];
 function src(s) {
   return "https://www.google.com/maps/embed?pb=!4v1796593550637!6m8!1m7!1s" + encodeURIComponent(s[1]) +
     "!2m2!1d" + s[2] + "!2d" + s[3] + "!3f" + s[4] + "!4f" + s[5] + "!5f0.7820865974627469";
 }
 var i = 0, view = document.getElementById("view"), bar = document.getElementById("bar");
-try { var saved = parseInt(localStorage.getItem("stop6"), 10); if (saved >= 0 && saved < STOPS.length) i = saved; } catch (e) {}
+try { var saved = parseInt(localStorage.getItem("stop7"), 10); if (saved >= 0 && saved < STOPS.length) i = saved; } catch (e) {}
 function show() {
   view.src = src(STOPS[i]);
   document.getElementById("room").textContent = STOPS[i][0];
   document.getElementById("count").textContent = (i + 1) + " / " + STOPS.length;
   document.getElementById("back").disabled = i === 0;
   document.getElementById("fwd").disabled = i === STOPS.length - 1;
-  try { localStorage.setItem("stop6", String(i)); } catch (e) {}
+  try { localStorage.setItem("stop7", String(i)); } catch (e) {}
 }
 function go(d) { var n = i + d; if (n < 0 || n >= STOPS.length) return; i = n; show(); }
 document.getElementById("back").onclick = function () { go(-1); };
