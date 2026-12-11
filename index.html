@@ -17,7 +17,7 @@
     font: 500 14px/1.2 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
   #view { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #0c0b0a; }
   .bar { position: fixed; left: 50%; transform: translateX(-50%);
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 120px);
     display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
     background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
     border: 1px solid rgba(241, 236, 226, .12); transition: opacity .25s; }
@@ -27,8 +27,8 @@
   button:active { background: rgba(201, 168, 106, .35); }
   button:disabled { opacity: .28; }
   button svg { width: 20px; height: 20px; }
-  #where { border: 0; background: none; width: auto; height: 52px; padding: 0 14px; display: grid; gap: 3px; text-align: center; min-width: 150px; }
-  #room { font-size: 14px; letter-spacing: .01em; white-space: nowrap; }
+  #where { border: 0; background: none; width: auto; height: 52px; padding: 0 14px; display: grid; gap: 3px; text-align: center; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+  #room { font-size: 14px; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #count { font-size: 11px; letter-spacing: .12em; color: var(--gold); font-variant-numeric: tabular-nums; }
 </style>
 </head>
@@ -82,7 +82,6 @@ var STOPS = [
   ["Council Chamber", "Aw_flIOriLdkavLNnCzMMg", 48.804899, 2.1204729, 112, 0],
   ["Council Chamber · north window", "Aw_flIOriLdkavLNnCzMMg", 48.804899, 2.1204729, 22, 0],
   ["Council Chamber · mirror", "2wRfQ7b_j2N_A-WHJwC_GQ", 48.804834, 2.1204791, 202, 0],
-  ["Council Chamber · door onward", "2wRfQ7b_j2N_A-WHJwC_GQ", 48.804834, 2.1204791, 140, 0],
   ["King's Bedchamber · doorway", "PgwWUpgtVGtTNARsGCkJ_Q", 48.8048234, 2.1205092, 202, 0],
   ["King's Bedchamber · the bed", "kNWse0gGtjjF4vdMAx0PYA", 48.8047918, 2.120495, 292, 0],
   ["King's Bedchamber · alcove", "MnfK3Uu6rQz8_4o6tMiFog", 48.8047874, 2.1204892, 285, 30],
@@ -93,9 +92,7 @@ var STOPS = [
   ["Bull's Eye · doors to the hall", "SOF6SqVjsNAyBaiON6VEyQ", 48.8046368, 2.1203892, 292, 0],
   ["Hall of Mirrors · centre", "CodSF2dVN80Jb59i6D-fXg", 48.8049051, 2.1203101, 202, 0],
   ["Hall of Mirrors · ceiling", "CodSF2dVN80Jb59i6D-fXg", 48.8049051, 2.1203101, 202, 60],
-  ["Hall of Mirrors · gardens", "CodSF2dVN80Jb59i6D-fXg", 48.8049051, 2.1203101, 292, 0],
-  ["Hall of Mirrors", "QzL2RYt1DUhU9eHK11DJGQ", 48.8048557, 2.1202808, 202, 0],
-  ["Hall of Mirrors", "cL6C8OTH_OiTlrFuPGsTVw", 48.804803, 2.1202499, 202, 0],
+  ["Hall of Mirrors · the mirrors", "CodSF2dVN80Jb59i6D-fXg", 48.8049051, 2.1203101, 112, 0],
   ["Hall of Mirrors", "lcI7b9V0gN0_Kzl5fvsVVQ", 48.8047479, 2.1202145, 202, 0],
   ["Hall of Mirrors", "6cZsfKZrtAtdV_GEo8OZnA", 48.804666, 2.1201642, 202, 0],
   ["Hall of Mirrors · south end", "hiwk-yzi_cSIqANQQXVcKg", 48.8045588, 2.1200957, 180, 0],
@@ -104,33 +101,38 @@ var STOPS = [
   ["Peace Room · ceiling", "0Xlthc-ly5BVKB6dBZ2QYQ", 48.8044702, 2.1200868, 112, 70],
   ["Peace Room · back down the hall", "0Xlthc-ly5BVKB6dBZ2QYQ", 48.8044702, 2.1200868, 22, 0],
   ["Peace Room · door onward", "2GvC2mVcOA2IcXsFQBNu7g", 48.8044174, 2.1200845, 112, 0],
+  ["Queen's Bedchamber · entrance", "6Dcuv-yNSdSGL9Jeq7Fnbw", 48.8044005, 2.1201501, 75, 0],
   ["Queen's Bedchamber · the bed", "a-yIhdl53DRbtqbT1PiYYA", 48.8043955, 2.1202056, 22, 0],
   ["Queen's Bedchamber · ceiling", "a-yIhdl53DRbtqbT1PiYYA", 48.8043955, 2.1202056, 22, 65],
   ["Queen's Bedchamber · door onward", "D322szfCu325su6mXMmvUQ", 48.8043724, 2.1202466, 112, 0],
   ["Nobles' Room", "lkEbZ3QqB3NwesGsOE24xA", 48.8043585, 2.1203088, 22, 0],
   ["Nobles' Room · ceiling", "lkEbZ3QqB3NwesGsOE24xA", 48.8043585, 2.1203088, 22, 65],
-  ["Nobles' Room · door onward", "Wx8KAmst_jkZYPGbPVbMzA", 48.8043298, 2.1203931, 112, 0],
+  ["Nobles' Room · door onward", "Wx8KAmst_jkZYPGbPVbMzA", 48.8043298, 2.1203931, 98, 0],
   ["Antechamber · the Queen's portrait", "MxbCs4wOQzxL4t10YoldXQ", 48.8043184, 2.1205369, 112, 0],
   ["Antechamber · tapestry", "MxbCs4wOQzxL4t10YoldXQ", 48.8043184, 2.1205369, 22, 0],
+  ["Antechamber · ceiling", "MxbCs4wOQzxL4t10YoldXQ", 48.8043184, 2.1205369, 112, 70],
   ["Queen's Guard Room", "1Vier3SnnllyPtxSV0e_xQ", 48.8042829, 2.1206903, 22, 0],
-  ["Queen's Guard Room · ceiling", "1Vier3SnnllyPtxSV0e_xQ", 48.8042829, 2.1206903, 22, 65],
   ["Queen's Guard Room · door onward", "LpgoBDbOak5czs15l0_O2Q", 48.8042358, 2.1207774, 112, 0],
-  ["Coronation Room · battle canvas", "T1bTkIyUudMhMyoBnV0_yA", 48.8042526, 2.1208896, 22, 0],
-  ["Coronation Room · the Eagles", "2tJAhH4QM3mIzyxdCUVI-g", 48.8042647, 2.1208974, 112, 0]
+  ["Coronation Room · entrance", "JGZLKGMdlfI_QvUGHQjeag", 48.8042386, 2.1208154, 45, 0],
+  ["Coronation Room · the Coronation", "T1bTkIyUudMhMyoBnV0_yA", 48.8042526, 2.1208896, 292, 0],
+  ["Coronation Room · ceiling", "T1bTkIyUudMhMyoBnV0_yA", 48.8042526, 2.1208896, 22, 70],
+  ["Coronation Room · Aboukir", "T1bTkIyUudMhMyoBnV0_yA", 48.8042526, 2.1208896, 22, 0],
+  ["Coronation Room · the Eagles", "2tJAhH4QM3mIzyxdCUVI-g", 48.8042647, 2.1208974, 112, 0],
+  ["Coronation Room · the closed door", "SEBI7Tl503SwzFxwUkonmg", 48.8042982, 2.120941, 150, 0]
 ];
 function src(s) {
   return "https://www.google.com/maps/embed?pb=!4v1796593550637!6m8!1m7!1s" + encodeURIComponent(s[1]) +
     "!2m2!1d" + s[2] + "!2d" + s[3] + "!3f" + s[4] + "!4f" + s[5] + "!5f0.7820865974627469";
 }
 var i = 0, view = document.getElementById("view"), bar = document.getElementById("bar");
-try { var saved = parseInt(localStorage.getItem("stop4"), 10); if (saved >= 0 && saved < STOPS.length) i = saved; } catch (e) {}
+try { var saved = parseInt(localStorage.getItem("stop5"), 10); if (saved >= 0 && saved < STOPS.length) i = saved; } catch (e) {}
 function show() {
   view.src = src(STOPS[i]);
   document.getElementById("room").textContent = STOPS[i][0];
   document.getElementById("count").textContent = (i + 1) + " / " + STOPS.length;
   document.getElementById("back").disabled = i === 0;
   document.getElementById("fwd").disabled = i === STOPS.length - 1;
-  try { localStorage.setItem("stop4", String(i)); } catch (e) {}
+  try { localStorage.setItem("stop5", String(i)); } catch (e) {}
 }
 function go(d) { var n = i + d; if (n < 0 || n >= STOPS.length) return; i = n; show(); }
 document.getElementById("back").onclick = function () { go(-1); };
