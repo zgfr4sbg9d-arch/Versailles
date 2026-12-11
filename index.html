@@ -63,7 +63,6 @@ var STOPS = [
   ["North Parterre · sunken basin", "_Qi-eaCJRTX4EeeJs457tA", 48.8067239, 2.121007, 70, 0],
   ["Water Walk · the basins", "aTvsXv2ruDmAD2L2EglowA", 48.8075722, 2.1218634, 22, 0],
   ["Water Walk · back uphill", "aTvsXv2ruDmAD2L2EglowA", 48.8075722, 2.1218634, 202, 0],
-  ["Water Walk · towards the Pyramid", "DESDrIgkqiGMRArNh38bpA", 48.8073106, 2.1216802, 202, 0],
   ["South Parterre · the south wing", "N8OV0EaYUQfmyjVUFS8z_g", 48.8036903, 2.1191162, 112, 0],
   ["South Parterre", "N8OV0EaYUQfmyjVUFS8z_g", 48.8036903, 2.1191162, 202, 0],
   ["South Parterre · flower beds", "Wwd2mn4klqbC2NOdAeoerw", 48.8033995, 2.1187941, 292, 0],
@@ -140,25 +139,24 @@ var STOPS = [
   ["Coronation Room · Aboukir", "T1bTkIyUudMhMyoBnV0_yA", 48.8042526, 2.1208896, 22, 0],
   ["Coronation Room · the Eagles", "2tJAhH4QM3mIzyxdCUVI-g", 48.8042647, 2.1208974, 112, 0],
   ["Coronation Room · the closed door", "SEBI7Tl503SwzFxwUkonmg", 48.8042982, 2.120941, 150, 0],
-  ["Court of Honour · the town side", "aeHmF2yRGYNu-Z4W2fJr4g", 48.8038151, 2.1240348, 300, 0],
+  ["Court of Honour · the town side", "aeHmF2yRGYNu-Z4W2fJr4g", 48.8038151, 2.1240348, 300, 12],
   ["Court of Honour", "CblzCG2W-EjWuSSzA98JVQ", 48.8037197, 2.124159, 290, 0],
   ["Court of Honour · the gate", "CblzCG2W-EjWuSSzA98JVQ", 48.8037197, 2.124159, 60, 10],
-  ["Place d'Armes · looking back", "yUCyjrhTnr00Zbf5vsr3_w", 48.8039182, 2.1248743, 250, 0],
-  ["Place d'Armes · the ministers' wing", "yUCyjrhTnr00Zbf5vsr3_w", 48.8039182, 2.1248743, 285, 0]
+  ["Place d'Armes · looking back", "yUCyjrhTnr00Zbf5vsr3_w", 48.8039182, 2.1248743, 250, 0]
 ];
 function src(s) {
   return "https://www.google.com/maps/embed?pb=!4v1796593550637!6m8!1m7!1s" + encodeURIComponent(s[1]) +
     "!2m2!1d" + s[2] + "!2d" + s[3] + "!3f" + s[4] + "!4f" + s[5] + "!5f0.7820865974627469";
 }
 var i = 0, view = document.getElementById("view"), bar = document.getElementById("bar");
-try { var saved = parseInt(localStorage.getItem("stop7"), 10); if (saved >= 0 && saved < STOPS.length) i = saved; } catch (e) {}
+try { var saved = parseInt(localStorage.getItem("stop8"), 10); if (saved >= 0 && saved < STOPS.length) i = saved; } catch (e) {}
 function show() {
   view.src = src(STOPS[i]);
   document.getElementById("room").textContent = STOPS[i][0];
   document.getElementById("count").textContent = (i + 1) + " / " + STOPS.length;
   document.getElementById("back").disabled = i === 0;
   document.getElementById("fwd").disabled = i === STOPS.length - 1;
-  try { localStorage.setItem("stop7", String(i)); } catch (e) {}
+  try { localStorage.setItem("stop8", String(i)); } catch (e) {}
 }
 function go(d) { var n = i + d; if (n < 0 || n >= STOPS.length) return; i = n; show(); }
 document.getElementById("back").onclick = function () { go(-1); };
